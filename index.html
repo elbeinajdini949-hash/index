@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff4d6d, #ff9a9e);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+  }
+
+  .card {
+    background: rgba(255,255,255,0.2);
+    padding: 45px;
+    border-radius: 25px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    animation: pop 1s ease;
+  }
+
+  @keyframes pop {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  h1 {
+    font-size: 2.6em;
+    margin-bottom: 15px;
+  }
+
+  .name {
+    font-size: 2.2em;
+    animation: glow 2s infinite alternate;
+  }
+
+  @keyframes glow {
+    from { text-shadow: 0 0 10px #fff; }
+    to { text-shadow: 0 0 25px #ffccd5; }
+  }
+
+  button {
+    padding: 15px 35px;
+    font-size: 18px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    margin: 12px;
+  }
+
+  .yes {
+    background: white;
+    color: #ff4d6d;
+  }
+
+  .no {
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+    position: absolute;
+  }
+
+  .heart {
+    position: absolute;
+    font-size: 20px;
+    animation: fall 5s linear infinite;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(-10vh); opacity: 1; }
+    100% { transform: translateY(110vh); opacity: 0; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 MUZIKË ROMANTIKE -->
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_0cfa5dbe1c.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card" id="card">
+  <h1 class="name">Orgesa ❤️</h1>
+  <h1>Will you be my Valentine?</h1>
+  <button class="yes" onclick="yesClicked()">Yes 💕</button>
+  <button class="no" id="noBtn">No 🙈</button>
+</div>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+
+  noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 100);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  });
+
+  function yesClicked() {
+    document.getElementById("card").innerHTML = `
+      <h1>YAAAY ❤️</h1>
+      <p style="font-size:22px;">
+        Since the moment I met you,<br>
+        you made everything better 💘<br><br>
+        I can't wait to spend Valentine’s Day with you 😍
+      </p>
+    `;
+  }
+
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 25 + 15 + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+  }
+
+  setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
